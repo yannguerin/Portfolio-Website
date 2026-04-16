@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Screen Image Slider</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .comparison-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* The images themselves */
+        .image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover; /* Ensures image fills the screen without distortion */
+        }
+
+        /* The container for the top image that gets resized */
+        .foreground-img {
+            width: 50%; /* Starting point */
+            z-index: 2;
+        }
+
+        /* The slider/handle bar */
+        .slider-handle {
+            position: absolute;
+            z-index: 3;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            cursor: ew-resize;
+            left: 50%; /* Matches foreground-img width */
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* The little circle button on the slider */
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            pointer-events: none; /* Let clicks pass through to the handle */
+        }
+
+        .slider-button::before, .slider-button::after {
+            content: '';
+            border: solid #333;
+            border-width: 0 3px 3px 0;
+            display: inline-block;
+            padding: 3px;
+        }
+
+        .slider-button::before {
+            transform: rotate(135deg);
+            margin-right: 4px;
+        }
+
+        .slider-button::after {
+            transform: rotate(-45deg);
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="comparison-container" id="slider-container">
+        <img class="image" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80" alt="Mountain Landscape">
+        
+        <div class="foreground-img" id="foreground">
+            <img class="image" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80" alt="Lake Landscape">
+        </div>
+
+        <div class="slider-handle" id="handle">
+            <div class="slider-button"></div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('slider-container');
+        const foreground = document.getElementById('foreground');
+        const handle = document.getElementById('handle');
+        let isDragging = false;
+
+        // Function to update the split position
+        const moveSlider = (x) => {
+            // Calculate the percentage of the width
+            let containerWidth = container.offsetWidth;
+            let percentage = (x / containerWidth) * 100;
+
+            // Constrain between 0 and 100
+            percentage = Math.max(0, Math.min(percentage, 100));
+
+            // Apply to elements
+            foreground.style.width = `${percentage}%`;
+            handle.style.left = `${percentage}%`;
+        };
+
+        // Mouse Events
+        handle.addEventListener('mousedown', () => { isDragging = true; });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            moveSlider(e.pageX);
+        });
+
+        // Touch Events (For mobile support)
+        handle.addEventListener('touchstart', () => { isDragging = true; });
+        window.addEventListener('touchend', () => { isDragging = false; });
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            moveSlider(e.touches[0].pageX);
+        });
+    </script>
+</body>
+</html>

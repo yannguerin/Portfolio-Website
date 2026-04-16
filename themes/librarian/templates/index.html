@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ SITENAME }}{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Portfolio</p>
+    <h1 class="hero-name">{{ AUTHOR }}</h1>
+    <p class="hero-tagline">{{ TAGLINE }}</p>
+    <p class="hero-bio">{{ BIO_SHORT }}</p>
+    <div class="hero-ctas">
+      <a href="{{ SITEURL }}/pages/about.html" class="btn btn-primary">About me</a>
+      <a href="{{ SITEURL }}/pages/cv.html" class="btn btn-ghost">View CV</a>
+    </div>
+  </div>
+  <div class="hero-ornament" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4 6"/>
+      <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="0.5"/>
+      <line x1="10" y1="100" x2="190" y2="100" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 5"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 5"/>
+      <polygon points="100,30 108,95 100,100 92,95" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"><span>&#10022; Research Projects &#10022;</span></div>
+
+<!-- RESEARCH PROJECTS -->
+{% set seen_projects = [] %}
+{% for article in articles %}
+  {% if article.section_order is defined and article.section_order.endswith('0') %}
+    {% if article.project_slug not in seen_projects %}
+      {% if seen_projects.append(article.project_slug) %}{% endif %}
+
+<section class="project-block" id="project-{{ article.project_slug }}">
+  <header class="project-header">
+    <span class="project-number">Research Project</span>
+    <h2 class="project-title">{{ article.project }}</h2>
+    <p class="project-summary">{{ article.summary }}</p>
+    <div class="project-meta">
+      {% if article.tags %}{% for tag in article.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+    </div>
+  </header>
+  <div class="section-cards-grid">
+    {% for sec in articles %}
+      {% if sec.project is defined and sec.project == article.project and sec.section_order is defined and not sec.section_order.endswith('0') %}
+      <div class="section-card">
+        <div class="card-front">
+          <span class="card-number">{{ sec.section_order[1:] }}</span>
+          <h3 class="card-title">{{ sec.section }}</h3>
+          <p class="card-summary">{{ sec.summary }}</p>
+          <div class="card-actions">
+            <button class="card-toggle" aria-expanded="false" aria-controls="excerpt-{{ sec.slug }}">
+              <span class="toggle-label-open">Read more</span>
+              <span class="toggle-label-close">Show less</span>
+              <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <a href="{{ SITEURL }}/{{ sec.url }}" class="card-link">Full page &#8594;</a>
+          </div>
+        </div>
+        <div class="card-excerpt" id="excerpt-{{ sec.slug }}" hidden>
+          {{ sec.content | truncate(600, True, '...') | safe }}
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<!-- PERSONAL PROJECTS -->
+<div class="section-divider" aria-hidden="true"><span>&#10022; Personal Projects &#10022;</span></div>
+<section class="personal-projects-block">
+  <div class="personal-grid">
+    {% for article in articles %}
+    {% if article.category.slug == 'personal' %}
+    <article class="personal-card">
+      <h3 class="personal-card-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h3>
+      <p class="personal-card-summary">{{ article.summary }}</p>
+      <div class="personal-card-tags">
+        {% if article.tags %}{% for tag in article.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+      </div>
+      <a href="{{ SITEURL }}/{{ article.url }}" class="card-link" style="display:inline-block;margin-top:0.75rem;">Read more &#8594;</a>
+    </article>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

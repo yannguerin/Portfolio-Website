@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climate Project — Data Pipeline -- Yann Guerin</title>
+  <meta name="description" content="<p>Building a robust ingestion and preprocessing pipeline for multi-source climate datasets.</p>" />
+
+  <!-- Google Fonts: Playfair Display (display) + Source Serif 4 (body) + JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="../theme/images/flavicon.ico">
+
+  <link rel="stylesheet" href="../theme/css/main.css" />
+</head>
+<body>
+
+  <!-- ═══ DECORATIVE TOP RULE ═══ -->
+  <div class="top-rule" aria-hidden="true">
+    <span class="rule-ornament">✦</span>
+  </div>
+
+  <!-- ═══ SITE HEADER / NAV ═══ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" class="site-logo">
+        <span class="logo-name">Yann Guerin</span>
+        <span class="logo-tagline">Research Assistant · Data Scientist</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../" >Home</a></li>
+          <li><a href="../pages/about.html" >About</a></li>
+          <li><a href="../pages/cv.html" >CV</a></li>
+        </ul>
+      </nav>
+      <div class="social-links">
+        <a href="https://github.com/yannguerin" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yann-gu%C3%A9rin" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:yannguerin3013@gmail.com" class="social-link" aria-label="Email" >
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main id="main-content">
+<article class="article-page">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../">Home</a>
+    <span aria-hidden="true"> / </span>
+    <a href="../category/projects.html">projects</a>
+    <span aria-hidden="true"> / </span>
+    <a href="../#project-climate">Climate Patterns & Predictive Modelling</a>
+    <span aria-hidden="true"> / </span>
+    <span aria-current="page">Climate Project — Data Pipeline</span>
+  </nav>
+
+  <header class="article-header">
+    <p class="article-project-label">Climate Patterns & Predictive Modelling</p>
+    <h1 class="article-title">Climate Project — Data Pipeline</h1>
+    <p class="article-summary"><p>Building a robust ingestion and preprocessing pipeline for multi-source climate datasets.</p></p>
+    <div class="article-meta">
+<span class="tag">python</span><span class="tag">ETL</span><span class="tag">satellite-data</span>    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="Project sections">
+    <p class="section-nav-label">Sections in <em>Climate Patterns & Predictive Modelling</em>:</p>
+    <ol class="section-nav-list">
+        <li class="">
+          <a href="../projects/climate-impact.html">Communication & Impact</a>
+        </li>
+        <li class="">
+          <a href="../projects/climate-modelling.html">Modelling & Results</a>
+        </li>
+        <li class="active">
+          <a href="../projects/climate-data-pipeline.html">Data Pipeline</a>
+        </li>
+        <li class="">
+          <a href="../projects/climate-overview.html">Overview</a>
+        </li>
+    </ol>
+  </nav>
+
+  <div class="article-body">
+    <div class="toc">
+<ul>
+<li><a href="#data-sources">Data Sources</a></li>
+<li><a href="#preprocessing">Preprocessing</a></li>
+<li><a href="#validation-strategy">Validation Strategy</a></li>
+<li><a href="#key-lessons">Key Lessons</a></li>
+</ul>
+</div>
+<h2 id="data-sources">Data Sources<a class="headerlink" href="#data-sources" title="Permanent link">&para;</a></h2>
+<p>The pipeline consumed three primary data streams:</p>
+<ul>
+<li><strong>MODIS/Terra</strong> land-surface temperature composites (250 m, daily)</li>
+<li><strong>ERA5</strong> reanalysis fields: 2-m temperature, precipitation, wind components</li>
+<li><strong>GHCN-Daily</strong> ground-station records for validation</li>
+</ul>
+<p>All sources were ingested into a structured file store keyed by date and bounding box, enabling incremental updates without full re-downloads.</p>
+<h2 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h2>
+<p>Raw satellite tiles required cloud-masking (using the MOD35 quality flags), reprojection to a common CRS (EPSG:4326), and temporal aggregation to weekly composites. Ground-station records were harmonised against WMO station metadata to resolve duplicate IDs and missing-station gaps.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">xarray</span> <span class="k">as</span> <span class="nn">xr</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">def</span> <span class="nf">mask_clouds</span><span class="p">(</span><span class="n">ds</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">qa_band</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;QA&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Zero-out pixels flagged as cloud or shadow.&quot;&quot;&quot;</span>
+    <span class="n">qa</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">qa_band</span><span class="p">]</span>
+    <span class="n">cloud_bits</span> <span class="o">=</span> <span class="p">(</span><span class="n">qa</span> <span class="o">&amp;</span> <span class="mb">0b11</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span>          <span class="c1"># bits 0–1: cloud confidence</span>
+    <span class="k">return</span> <span class="n">ds</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">cloud_bits</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="validation-strategy">Validation Strategy<a class="headerlink" href="#validation-strategy" title="Permanent link">&para;</a></h2>
+<p>Cross-validation used leave-one-station-out: for each held-out ground station, its spatial neighbourhood was excluded from training, preventing spatial leakage. Final holdout was the most recent 10 % of the time range.</p>
+<h2 id="key-lessons">Key Lessons<a class="headerlink" href="#key-lessons" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Incremental ingestion reduced weekly update time from ~4 h to ~25 min.</li>
+<li>Aggressive cloud-masking (&gt;15 % pixel loss) proved preferable to imputation for downstream model stability.</li>
+</ul>
+  </div>
+
+  <footer class="article-footer">
+    <a href="../" class="btn btn-ghost">&#8592; Back to all projects</a>
+  </footer>
+
+</article>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-name">Yann Guerin</p>
+      <p class="footer-note">Built with <a href="https://getpelican.com" target="_blank" rel="noopener">Pelican</a> · Custom theme</p>
+      <p class="footer-copy">&copy; 2026 Yann Guerin</p>
+    </div>
+  </footer>
+
+  <script src="../theme/js/main.js"></script>
+</body>
+</html>

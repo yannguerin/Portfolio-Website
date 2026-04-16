@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ category }} — {{ SITENAME }}{% endblock %}
+
+{% block content %}
+<section class="listing-page">
+
+  <header class="listing-header">
+    <h1>{{ category | title }}</h1>
+    <p class="listing-count">
+      <span class="js-visible-count">{{ articles_page.object_list | list | length }}</span>
+      of {{ articles_page.object_list | list | length }} entries
+    </p>
+  </header>
+
+  <!-- Tag filter bar -->
+  {% set all_tags = [] %}
+  {% for article in articles_page.object_list %}
+    {% if article.tags %}
+      {% for tag in article.tags %}
+        {% if tag.name not in all_tags %}
+          {% if all_tags.append(tag.name) %}{% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  {% if all_tags %}
+  <div class="tag-filter-bar" role="group" aria-label="Filter by tag">
+    <span class="tag-filter-label">Filter:</span>
+    <div class="tag-filter-pills">
+      {% for tag_name in all_tags | sort %}
+      <button
+        class="tag-filter-pill"
+        data-tag="{{ tag_name }}"
+        aria-pressed="false"
+      >{{ tag_name }}</button>
+      {% endfor %}
+    </div>
+    <button class="tag-filter-clear" hidden>Clear all</button>
+  </div>
+  {% endif %}
+
+  <!-- Cards -->
+  <div class="listing-grid" id="listing-grid">
+    {% for article in articles_page.object_list %}
+    <article
+      class="listing-card"
+      data-tags="{% if article.tags %}{% for tag in article.tags %}{{ tag.name }}|{% endfor %}{% endif %}"
+    >
+      <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+      <p>{{ article.summary }}</p>
+      <div class="listing-tags">
+        {% if article.tags %}{% for tag in article.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <p class="listing-empty-msg" hidden>No entries match the selected tags.</p>
+
+</section>
+{% endblock %}

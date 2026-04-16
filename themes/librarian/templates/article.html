@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} -- {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+
+{% block content %}
+<article class="article-page">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ SITEURL }}/">Home</a>
+    <span aria-hidden="true"> / </span>
+    <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+    {% if article.project is defined %}
+    <span aria-hidden="true"> / </span>
+    <a href="{{ SITEURL }}/#project-{{ article.project_slug }}">{{ article.project }}</a>
+    {% endif %}
+    <span aria-hidden="true"> / </span>
+    <span aria-current="page">{{ article.title }}</span>
+  </nav>
+
+  <header class="article-header">
+    {% if article.project is defined %}
+    <p class="article-project-label">{{ article.project }}</p>
+    {% endif %}
+    <h1 class="article-title">{{ article.title }}</h1>
+    <p class="article-summary">{{ article.summary }}</p>
+    <div class="article-meta">
+      {% if article.tags %}{% for tag in article.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+    </div>
+  </header>
+
+  {% if article.project is defined %}
+  <nav class="section-nav" aria-label="Project sections">
+    <p class="section-nav-label">Sections in <em>{{ article.project }}</em>:</p>
+    <ol class="section-nav-list">
+      {% for a in articles %}
+        {% if a.project is defined and a.project == article.project %}
+        <li class="{% if a.slug == article.slug %}active{% endif %}">
+          <a href="{{ SITEURL }}/{{ a.url }}">{{ a.section }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="article-body">
+    {{ article.content }}
+  </div>
+
+  <footer class="article-footer">
+    <a href="{{ SITEURL }}/" class="btn btn-ghost">&#8592; Back to all projects</a>
+  </footer>
+
+</article>
+{% endblock %}

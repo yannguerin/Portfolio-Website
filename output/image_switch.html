@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Toggle & Redirect</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            cursor: pointer;
+        }
+
+        .image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* object-fit: cover; */
+            /* OPTION A: Show whole image (with black bars) */
+            object-fit: contain;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        /* Second image starts invisible */
+        #img2 {
+            opacity: 0;
+        }
+
+        /* Utility classes for the transition */
+        .show {
+            opacity: 1 !important;
+        }
+
+        .hide {
+            opacity: 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" onclick="handleClick()">
+        <img id="img1" class="image" src="./theme/images/Just Do It 2.png" alt="First Picture">
+        
+        <img id="img2" class="image" src="./theme/images/Just Did It..png" alt="Second Picture">
+    </div>
+
+    <script>
+        let isSecondImageVisible = false;
+
+        function handleClick() {
+            const img1 = document.getElementById('img1');
+            const img2 = document.getElementById('img2');
+
+            if (!isSecondImageVisible) {
+                // First click: Perform the transition
+                img1.classList.add('hide');
+                img2.classList.add('show');
+                isSecondImageVisible = true;
+            } else {
+                // Second click: Redirect to the root URL
+                window.location.href = "/";
+            }
+        }
+    </script>
+
+</body>
+</html>
