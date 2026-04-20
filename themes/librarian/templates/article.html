@@ -36,7 +36,8 @@
       {% for a in articles %}
         {% if a.project is defined and a.project == article.project %}
         <li class="{% if a.slug == article.slug %}active{% endif %}">
-          <a href="{{ SITEURL }}/{{ a.url }}">{{ a.section }}</a>
+          <!-- <a href="{{ SITEURL }}/{{ a.url }}">{{ a.section }}</a> -->
+          <a href="#{{ a.section.replace(' ', '-')  }}">{{ a.section }}</a>
         </li>
         {% endif %}
       {% endfor %}

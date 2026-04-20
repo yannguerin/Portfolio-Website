@@ -387,6 +387,8 @@ tr:last-child td { border-bottom: none; }
   grid-template-columns: repeat(3, 1fr);
   gap: var(--sp-4);
   align-items: start;
+  /* align-items: stretch; */
+  /* grid-auto-rows: 1fr; */
 }
 
 @media (max-width: 900px) {
@@ -404,6 +406,9 @@ tr:last-child td { border-bottom: none; }
   transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
   display: flex;
   flex-direction: column;
+  /* height: auto; */
+  /* min-height: 100%; */
+  /* height: 100%; */
 }
 .section-card:hover {
   box-shadow: 0 8px 24px rgba(26,21,18,0.1);
@@ -414,7 +419,9 @@ tr:last-child td { border-bottom: none; }
   padding: var(--sp-6);
   display: flex;
   flex-direction: column;
-  flex: 1;
+  /* flex: 1; */
+  /* height: 100%; */
+  min-height: 280px;
 }
 
 .card-number {
@@ -435,14 +442,18 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.875rem;
   color: var(--ink-soft);
   line-height: 1.65;
-  flex: 1;
+  /* flex: 1; */
+  /* justify-content: flex-start */
+  margin-bottom: var(--sp-4);
 }
 
 .card-actions {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  margin-top: var(--sp-5);
+  margin-top: auto;
+  /* margin-bottom: auto; */
+  /* margin-top: var(--sp-5); */
   padding-top: var(--sp-4);
   border-top: 1px solid var(--cream-border);
 }

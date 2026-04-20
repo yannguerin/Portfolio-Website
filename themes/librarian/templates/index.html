@@ -59,11 +59,11 @@
               <span class="toggle-label-close">Show less</span>
               <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <a href="{{ SITEURL }}/{{ sec.url }}" class="card-link">Full page &#8594;</a>
+            <a href="{{ SITEURL }}/projects/{{ sec.project_slug }}.html#{{ sec.section.replace(' ', '-') }}" class="card-link">Full page &#8594;</a>
           </div>
         </div>
         <div class="card-excerpt" id="excerpt-{{ sec.slug }}" hidden>
-          {{ sec.content | truncate(600, True, '...') | safe }}
+          {{ sec.content | striptags | truncate(600, True, '...') }}
         </div>
       </div>
       {% endif %}
