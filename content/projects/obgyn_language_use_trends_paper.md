@@ -6,7 +6,7 @@ Tags: Information Extraction, Natural Language Processing
 Summary: First-author manuscript published in the *Journal of Obstetrics and Gynaecology Canada*.
 Project: Language Use Trends in OBGYN Research
 Project_slug: obgyn-language-use-trends
-Section: Presentation
+Section: Paper
 Section_order: 24
 Status: published
 

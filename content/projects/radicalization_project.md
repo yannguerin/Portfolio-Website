@@ -102,5 +102,3 @@ With a social network of the users we can also begin to analyze the diffusion of
 &nbsp;
 
 This is an active area of research on this project. We continue to work on these models.
-
----

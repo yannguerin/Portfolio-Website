@@ -3,25 +3,13 @@ Date: 2023-03-01
 Category: projects
 Slug: role-of-luck-paper
 Tags: Microsimulation Modelling, Health Inequality, Health Economics
-Summary: We submitted a paper and presented at a conference. 
+Summary: Co-authoring two research papers
 Project: The Role of Luck in Health Inequality
 Project_slug: role-of-luck
 Section: Co-Authoring Two Papers
-Section_order: 12
+Section_order: 13
 Status: published
 
-[TOC]
-
-## Project Overview
-
-Paper submitted to *Social Indicators Research*
-
-Paper in-progress soon to be published.
-
-Presented work at the Politics, Philosophy, and Economics (PPE) Conference in London, UK.
-
-### My Role
-
-I help write the papers and I presented at the conference.
+I co-authored two research papers describing this work. I contributed to writing the methods section and I created the figures used in the papers. One paper was submitted to *Social Indicators Research* and is currently under review. The second is actively being developed.
 
 ---

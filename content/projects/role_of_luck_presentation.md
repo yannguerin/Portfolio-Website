@@ -3,25 +3,17 @@ Date: 2023-03-01
 Category: projects
 Slug: role-of-luck-presentation
 Tags: Microsimulation Modelling, Health Inequality, Health Economics
-Summary: We submitted a paper and presented at a conference. 
+Summary: Presenting my work at an international research conference.
 Project: The Role of Luck in Health Inequality
 Project_slug: role-of-luck
 Section: Conference Presentation
 Section_order: 12
 Status: published
 
-[TOC]
+I had the opportunity to present the microsimulation work to the 2025 Politics, Philosophy, and Economics conference in London, UK.
 
-## Project Overview
+&nbsp;
 
-Paper submitted to *Social Indicators Research*
-
-Paper in-progress soon to be published.
-
-Presented work at the Politics, Philosophy, and Economics (PPE) Conference in London, UK.
-
-### My Role
-
-I help write the papers and I presented at the conference.
+I developed the slides for the presentation. I focused on making the slides and the presentation understandable to the multidisciplinary audience of the conference. I gave a 20 minute presentation on my work building the microsimulation model. 
 
 ---

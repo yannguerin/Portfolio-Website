@@ -71,6 +71,6 @@ RELATIVE_URLS      = True
 TAGLINE    = 'Research Assistant · Data Scientist'
 BIO_SHORT  = (
     'Three years of applied research experience working on '
-    'data intensive research project across multiple organisations. '
+    'data intensive research projects across multiple organisations. '
     'Currently seeking data science related roles.'
 )
