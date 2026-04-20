@@ -48,6 +48,7 @@ MARKDOWN = {
         'markdown.extensions.extra': {},
         'markdown.extensions.meta': {},
         'markdown.extensions.toc': {'permalink': True},
+        'markdown.extensions.attr_list': {},
     },
     'output_format': 'html5',
 }
