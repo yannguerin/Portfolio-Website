@@ -1,14 +1,4 @@
 Title: About
 Date: 2026-04-04
 
-# Hello, World
-
-My name is Yann. I was born and raised in Halifax. My first language is French. 
-
-# Hire, Me?
-
-That sounds like a good idea! Need some convincing... go read my CV.
-
-# Convinced yet?
-
-Of course you are, I'm amazing.
+I'm a data scientist with three years of research and consulting experience. I have a wellrounded data science skillset with a specialization in natural language processing. From research on interdisciplinary teams to teaching kids of all ages, I've built a proven ability to make complex ideas accessible to any audience. I bring the methodical rigor of a researcher and the agility of a consultant to every project, backed by the communication skills to make complex findings clear and actionable.
