@@ -3,23 +3,18 @@ Date: 2024-01-01
 Category: projects
 Slug: obgyn-language-use-trends-presentation
 Tags: Information Extraction, Natural Language Processing 
-Summary: Using NLP and information extraction techniques to analyse language use trends in OBGYN research papers. 
+Summary: Presented my work at the Dalhousie Department of Obstetrics and Gynaecology Research Day Conference.
 Project: Language Use Trends in OBGYN Research
 Project_slug: obgyn-language-use-trends
 Section: Presentation
 Section_order: 23
 Status: published
 
-## Project Overview
+I had the opportunity to present my work on this project to the Dalhousie Department of Obstetrics and Gynaecology Research Day Conference in 2025. 
 
-Built a web app for Michael which he never uses.
+&nbsp;
 
-### Motivation
+![OBGYN Research Day Conference](../theme/images/obgyn_research_day_conference.jpg)
 
-Database difficult, web app make it easy.
-
-### My Role
-
-I built it. 
 
 ---

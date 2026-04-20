@@ -1,7 +1,7 @@
 Title: The Role of Luck in Health Inequality
 Date: 2023-03-01
 Category: projects
-Slug: role-of-luck-overview
+Slug: role-of-luck
 Tags: Microsimulation Modelling, Health Inequality, Health Economics
 Summary: A microsimulation analysis of the role of luck vs. circumstance in producing health inequality. 
 Project: The Role of Luck in Health Inequality
